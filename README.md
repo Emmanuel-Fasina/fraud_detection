@@ -18,3 +18,26 @@ Kaggle ULB credit card fraud dataset. Put `creditcard.csv` in the `data/` folder
 - 1,081 rows were copies and were removed.
 
 The SQL is in `sql/01_eda.sql`. Run it with `python src/run_sql.py`.
+## Models
+
+| Model | PR-AUC | Precision | ROC-AUC | Recall | F1 |
+| LightGBM (no weight) | 79% | 97% | 90% | 71% | 80% |
+| Logistic regression (balanced) | 68% | 96% | 5% | 87% | 10% |
+| LightGBM (soft weight) | 16% | 88% | 21% | 76% | 33% |
+| LightGBM (small trees weight10) | 6% | 78% | 11% | 56% | 19% |
+| LightGBM (full weight) | 4% | 85% | 5% | 73% | 10% |
+
+Accuracy is not used, because only 0.17% of payments are fraud.
+All runs are tracked in MLflow. Run `mlflow ui --backend-store-uri sqlite:///mlflow.db` to see them.
+
+![MLflow runs](docs/mlflow_runs.png)
+
+## What the model still misses
+The model caught 68 frauds and missed 27. So the caught about 72% of the fraud cases.
+The model also flagged 7 normal transactions as false positives, which is very low,hence, when the model says **FRAUD**, It is right about 91% of the time.
+Half of the missed frauds happened between hours 9 and 17, with only 27 cases, this is not a strong pattern. Also,
+NB: Hour is counted from the first payment in the data, so it may not be real clock time.
+
+NB: Amount in euros
+Half of the missed fraud were about 2 euros or less
+Not all were small, the biggest amount was about 1100 euros

@@ -3,3 +3,6 @@ data/*.csv
 .ipynb_checkpoints/
 __pycache__/
 .env
+mlflow.db
+mlruns/
+models/
