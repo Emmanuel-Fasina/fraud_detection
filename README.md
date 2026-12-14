@@ -21,6 +21,7 @@ The SQL is in `sql/01_eda.sql`. Run it with `python src/run_sql.py`.
 ## Models
 
 | Model | PR-AUC | Precision | ROC-AUC | Recall | F1 |
+
 | LightGBM (no weight) | 79% | 97% | 90% | 71% | 80% |
 | Logistic regression (balanced) | 68% | 96% | 5% | 87% | 10% |
 | LightGBM (soft weight) | 16% | 88% | 21% | 76% | 33% |
