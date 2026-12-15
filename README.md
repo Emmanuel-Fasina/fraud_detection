@@ -42,3 +42,14 @@ NB: Hour is counted from the first payment in the data, so it may not be real cl
 NB: Amount in euros
 Half of the missed fraud were about 2 euros or less
 Not all were small, the biggest amount was about 1100 euros
+
+## How to train and test
+
+python -m src.train      # trains the pipeline, logs it to MLflow, saves models/fraud_pipeline.joblib
+python -m pytest         # runs the unit tests
+
+## Current best model
+
+LightGBM in a scikit-learn pipeline (feature building, scaling, model).
+Test PR-AUC about 0.80 (precision 0.91, recall 0.72).
+Note: I chose this model using the test set, so the score is a little optimistic.
