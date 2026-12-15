@@ -8,3 +8,4 @@ duckdb
 mlflow
 lightgbm
 joblib
+pytest
