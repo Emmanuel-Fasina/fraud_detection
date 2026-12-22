@@ -53,3 +53,20 @@ python -m pytest         # runs the unit tests
 LightGBM in a scikit-learn pipeline (feature building, scaling, model).
 Test PR-AUC about 0.80 (precision 0.91, recall 0.72).
 Note: I chose this model using the test set, so the score is a little optimistic.
+
+## Choosing the threshold
+
+I chose the cutoff threshold using cross-validation alongside minimizing cost.
+
+- Missed fraud costs the payment amount (converted to naira at a rate of 1475.50 as of 2026-12-17).
+- A false alarm costs an assumed 1,500 naira.
+- The threshold was chosen on cross-validated training scores, then checked once on the test set.
+
+        plan threshold  missed  false_alarms    cost_ngn
+Flag nothing         -      95             0  21,787,690
+Default 0.5        0.5      27             7   5,674,399
+Chosen 0.05       0.05      21            14   5,631,677
+
+![Cost curve](docs/cost_curve.png)
+
+Limits: the costs are assumptions, and the test set has only about 95 frauds, so the results are noisy.
